@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Use TanStack Start routes under `src/routes/_authenticated/` for private pages and browser Supabase queries protected by owner-scoped RLS; the app handles one user's financial data per month.
+- Keep monetary formulas and Brazilian formatting in `src/lib/finance.ts`, and persistence/query mapping in `src/lib/finance-data.ts`, so every page uses the same totals and status rules.

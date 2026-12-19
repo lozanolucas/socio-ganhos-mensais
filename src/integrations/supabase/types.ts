@@ -14,10 +14,121 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      commission_entries: {
+        Row: {
+          amount: number
+          created_at: string
+          description: string | null
+          entry_date: string
+          id: string
+          month_key: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          description?: string | null
+          entry_date: string
+          id?: string
+          month_key: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          description?: string | null
+          entry_date?: string
+          id?: string
+          month_key?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      monthly_records: {
+        Row: {
+          created_at: string
+          gross_revenue: number
+          id: string
+          month_key: string
+          participation_percentage: number
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gross_revenue?: number
+          id?: string
+          month_key: string
+          participation_percentage?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          gross_revenue?: number
+          id?: string
+          month_key?: string
+          participation_percentage?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      receipt_entries: {
+        Row: {
+          amount: number
+          created_at: string
+          description: string | null
+          id: string
+          month_key: string
+          payment_date: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          amount: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          month_key: string
+          payment_date: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          description?: string | null
+          id?: string
+          month_key?: string
+          payment_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
-      [_ in never]: never
+      monthly_financial_summary: {
+        Row: {
+          commission_total: number | null
+          gross_revenue: number | null
+          id: string | null
+          month_key: string | null
+          participation_percentage: number | null
+          received_total: number | null
+          updated_at: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
