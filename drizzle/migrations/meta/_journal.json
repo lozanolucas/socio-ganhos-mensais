@@ -8,6 +8,13 @@
       "when": 1797705801204,
       "tag": "0000_create_partner_finance_records",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797706087706,
+      "tag": "0001_validate_entry_months",
+      "breakpoints": true
     }
   ]
 }
