@@ -15,6 +15,13 @@
       "when": 1797706087706,
       "tag": "0001_validate_entry_months",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797706122934,
+      "tag": "0002_secure_validation_function_search_path",
+      "breakpoints": true
     }
   ]
 }
