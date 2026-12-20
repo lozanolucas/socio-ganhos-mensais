@@ -6,4 +6,4 @@
 - [x] Implementar visão geral e cálculos mensais.
 - [x] Implementar comissões, recebimentos e histórico editável.
 - [x] Implementar relatórios, configurações e exportação CSV.
-- [ ] Validar cálculos, fluxos e apresentação responsiva.
+- [x] Validar cálculos, fluxos e apresentação responsiva.

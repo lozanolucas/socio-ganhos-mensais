@@ -44,27 +44,51 @@ function mapSummary(row: SummaryRow, fallbackMonth?: string): MonthSummary {
   };
 }
 
+async function fetchAllCommissions(userId: string, monthKey: string) {
+  const rows = [];
+  let offset = 0;
+  while (true) {
+    const { data, error } = await supabase.from("commission_entries").select("*").eq("user_id", userId).eq("month_key", monthKey).order("entry_date", { ascending: false }).order("id").range(offset, offset + 499);
+    if (error) throw error;
+    if (data.length === 0) break;
+    rows.push(...data);
+    offset += data.length;
+  }
+  return rows;
+}
+
+async function fetchAllReceipts(userId: string, monthKey: string) {
+  const rows = [];
+  let offset = 0;
+  while (true) {
+    const { data, error } = await supabase.from("receipt_entries").select("*").eq("user_id", userId).eq("month_key", monthKey).order("payment_date", { ascending: false }).order("id").range(offset, offset + 499);
+    if (error) throw error;
+    if (data.length === 0) break;
+    rows.push(...data);
+    offset += data.length;
+  }
+  return rows;
+}
+
 export async function fetchMonthData(userId: string, monthKey: string): Promise<MonthData> {
   const [summaryResult, commissionsResult, receiptsResult] = await Promise.all([
     supabase.from("monthly_financial_summary").select("*").eq("user_id", userId).eq("month_key", monthKey).maybeSingle(),
-    supabase.from("commission_entries").select("*").eq("user_id", userId).eq("month_key", monthKey).order("entry_date", { ascending: false }).order("id"),
-    supabase.from("receipt_entries").select("*").eq("user_id", userId).eq("month_key", monthKey).order("payment_date", { ascending: false }).order("id"),
+    fetchAllCommissions(userId, monthKey),
+    fetchAllReceipts(userId, monthKey),
   ]);
 
   if (summaryResult.error) throw summaryResult.error;
-  if (commissionsResult.error) throw commissionsResult.error;
-  if (receiptsResult.error) throw receiptsResult.error;
 
   return {
     summary: summaryResult.data ? mapSummary(summaryResult.data, monthKey) : emptyMonth(monthKey),
-    commissions: commissionsResult.data.map((row) => ({
+    commissions: commissionsResult.map((row) => ({
       id: row.id,
       amount: Number(row.amount),
       description: row.description,
       entryDate: row.entry_date,
       monthKey: row.month_key,
     })),
-    receipts: receiptsResult.data.map((row) => ({
+    receipts: receiptsResult.map((row) => ({
       id: row.id,
       amount: Number(row.amount),
       description: row.description,
@@ -82,11 +106,18 @@ export function monthDataQuery(userId: string, monthKey: string) {
 }
 
 export async function fetchMonthlySummaries(userId: string, year?: number): Promise<MonthSummary[]> {
-  let query = supabase.from("monthly_financial_summary").select("*").eq("user_id", userId);
-  if (year) query = query.gte("month_key", `${year}-01`).lte("month_key", `${year}-12`);
-  const { data, error } = await query.order("month_key", { ascending: false }).limit(1000);
-  if (error) throw error;
-  return data.map((row) => mapSummary(row));
+  const summaries: MonthSummary[] = [];
+  let offset = 0;
+  while (true) {
+    let query = supabase.from("monthly_financial_summary").select("*").eq("user_id", userId);
+    if (year) query = query.gte("month_key", `${year}-01`).lte("month_key", `${year}-12`);
+    const { data, error } = await query.order("month_key", { ascending: false }).range(offset, offset + 499);
+    if (error) throw error;
+    if (data.length === 0) break;
+    summaries.push(...data.map((row) => mapSummary(row)));
+    offset += data.length;
+  }
+  return summaries;
 }
 
 export function monthlySummariesQuery(userId: string, year?: number) {

@@ -7,7 +7,7 @@ export function StatusBadge({ status }: { status: PaymentStatus }) {
   const config = {
     Recebido: { icon: Check, className: "border-success/20 bg-success/10 text-success" },
     Pendente: { icon: CircleDashed, className: "border-warning/20 bg-warning/10 text-warning" },
-    "Parcialmente recebido": { icon: Clock3, className: "border-info/20 bg-info/10 text-info" },
+    "Parcialmente recebido": { icon: Clock3, className: "border-warning/20 bg-warning/10 text-warning" },
   }[status];
   const Icon = config.icon;
 
